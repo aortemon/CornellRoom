@@ -170,7 +170,7 @@ HTML_HEADER            =
 HTML_FOOTER            = docs/footer.html
 HTML_STYLESHEET        =
 HTML_EXTRA_STYLESHEET  =
-HTML_EXTRA_FILES       = docs/svg-pan-zoom.min.js
+HTML_EXTRA_FILES       = docs/svg-pan-zoom.min.js docs/mermaid.min.js
 HTML_COLORSTYLE        = LIGHT
 HTML_COLORSTYLE_HUE    = 220
 HTML_COLORSTYLE_SAT    = 100
@@ -269,3 +269,6 @@ DOT_TRANSPARENT        = NO
 DOT_MULTI_TARGETS      = NO
 GENERATE_LEGEND        = YES
 DOT_CLEANUP            = YES
+
+MERMAID_RENDER_MODE = CLIENT_SIDE
+MERMAID_JS_URL = ./mermaid.min.js

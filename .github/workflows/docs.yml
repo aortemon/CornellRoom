@@ -5,13 +5,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Required for GitHub Pages deployment
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -22,6 +20,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Verify local Mermaid bundle
+        run: |
+          test -s docs/mermaid.min.js || { echo "docs/mermaid.min.js missing or empty"; exit 1; }
+          head -c 50 docs/mermaid.min.js | grep -q 'mermaid' || { echo "docs/mermaid.min.js does not look like Mermaid"; exit 1; }
 
       - name: Install Doxygen 1.18.0 and Graphviz
         run: |
