@@ -23,10 +23,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Doxygen and Graphviz
+      - name: Install Doxygen 1.18.0 and Graphviz
         run: |
           sudo apt-get update
-          sudo apt-get install -y doxygen graphviz
+          sudo apt-get install -y graphviz curl
+          curl -fL https://github.com -o doxygen.tar.gz
+          tar -xzf doxygen.tar.gz
+          sudo install -m 0755 doxygen-1.18.0/bin/doxygen /usr/local/bin/doxygen
+          rm -rf doxygen.tar.gz doxygen-1.18.0
 
       - name: Verify Doxygen version
         run: doxygen --version
