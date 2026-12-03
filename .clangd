@@ -1,0 +1,13 @@
+CompileFlags:
+  Add:
+    - --cuda-path=/usr/lib/cuda
+    - --cuda-gpu-arch=sm_86
+    - -xcuda
+    - -I/mnt/data/UNN/graphics/CornellRoom/include/
+  Remove:
+    - -forward-unknown-to-host-compiler
+    - --generate-code*
+    - -arch=*
+    - -gencode*
+    - --options-file
+    - -ccbin*
